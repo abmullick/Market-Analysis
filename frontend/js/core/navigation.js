@@ -240,6 +240,35 @@ export function initNavigation() {
         toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
     });
 
+    // Bind sign-out directly when the drawer is rendered. The drawer is
+    // created by this module, so relying on a separate DOMContentLoaded
+    // listener can leave the dynamically-created button without a handler.
+    const logoutButton = nav.querySelector("#market-auth-logout");
+    logoutButton?.addEventListener("click", async (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        if (logoutButton.disabled) return;
+
+        logoutButton.disabled = true;
+        const label = logoutButton.querySelector("span:nth-child(2)");
+        if (label) label.textContent = "Signing out…";
+
+        try {
+            const response = await fetch("/api/auth/logout", {
+                method: "POST",
+                credentials: "same-origin"
+            });
+            if (!response.ok) {
+                throw new Error("The server could not end the session. Please try again.");
+            }
+            window.location.replace("/login?logged_out=1");
+        } catch (error) {
+            logoutButton.disabled = false;
+            if (label) label.textContent = "Sign out";
+            window.alert(error.message || "Unable to sign out. Please try again.");
+        }
+    });
+
     backdrop.addEventListener("click", () => closeFloatingNavigation(nav));
     items.forEach((item) => item.addEventListener("click", () => closeFloatingNavigation(nav)));
 
