@@ -122,15 +122,6 @@ def auth_floating_controls(html: str) -> str:
 <script>
 (()=> {
  const expired=document.getElementById("market-auth-expired");
- document.addEventListener("DOMContentLoaded",()=>{
-  const logout=document.getElementById("market-auth-logout");
-  logout?.addEventListener("click",async()=>{
-   logout.disabled=true;
-   const label=logout.querySelector("span:nth-child(2)"); if(label) label.textContent="Signing out…";
-   try { await fetch("/api/auth/logout",{method:"POST",credentials:"same-origin"}); }
-   finally { location.href="/login?logged_out=1"; }
-  });
- });
  const originalFetch=window.fetch.bind(window);
  window.fetch=async(...args)=>{
   const response=await originalFetch(...args);
