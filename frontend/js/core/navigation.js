@@ -1,5 +1,5 @@
 const MARKET_ANALYSIS_FAVICON = "/static/images/hero-market-analysis.png?v=20261005";
-const MARKET_ANALYSIS_LOGO = MARKET_ANALYSIS_FAVICON;
+const MARKET_ANALYSIS_LOGO = "/static/images/abmassets-brand-logo.svg?v=20261206-1";
 
 function setMarketAnalysisFavicon() {
     document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"], link[rel="apple-touch-icon"]').forEach((link) => link.remove());
@@ -13,7 +13,7 @@ function setMarketAnalysisFavicon() {
 function setMarketAnalysisHeaderLogo() {
     document.querySelectorAll(".site-header .logo").forEach((logo) => {
         logo.src = MARKET_ANALYSIS_LOGO;
-        logo.alt = "Market Analysis";
+        logo.alt = "ABMAssets";
     });
 }
 
