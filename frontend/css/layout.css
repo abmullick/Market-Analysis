@@ -12,7 +12,7 @@
 }
 .site-header .container { display: flex; align-items: center; justify-content: space-between; }
 .header-left { display: flex; align-items: center; gap: 12px; }
-.logo { height: 42px; width: 164px; max-width: min(42vw, 164px); border-radius: 0; object-fit: contain; object-position: left center; box-shadow: none; background: transparent; transition: transform .2s ease; }
+.logo { height: 56px; width: 218px; max-width: min(54vw, 218px); border-radius: 0; object-fit: contain; object-position: left center; box-shadow: none; background: transparent; transition: transform .2s ease; }
 .logo:hover { transform: translateY(-1px) scale(1.03); }
 .site-header h1 { font-size: 1.25rem; font-weight: 750; color: var(--color-primary); letter-spacing: -.02em; }
 
@@ -50,7 +50,7 @@
     #main-nav a { padding:6px 12px; font-size:.8125rem; }
     .site-header h1 { font-size:1.125rem; }
     .header-left { gap:8px; }
-    .logo { height:38px; width:148px; max-width:42vw; }
+    .logo { height:50px; width:196px; max-width:52vw; }
 }
 
 .help-link { position:fixed; bottom:24px; right:24px; display:inline-flex; align-items:center; gap:8px; padding:12px 20px; background:linear-gradient(135deg,#0f172a,#2563eb); color:#fff; border-radius:var(--radius-pill); font-size:.875rem; font-weight:600; letter-spacing:.01em; box-shadow:0 8px 24px rgba(37,99,235,.22); transition:all .25s cubic-bezier(.4,0,.2,1); z-index:90; text-decoration:none; }
