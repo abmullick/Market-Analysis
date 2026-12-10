@@ -267,6 +267,11 @@ async def read_help():
     return render_html_page("frontend/html/help.html")
 
 
+@app.get("/about.html")
+async def read_about():
+    return render_html_page("frontend/html/about.html")
+
+
 @app.get("/bond-analysis.html")
 async def read_bond_analysis():
     return render_html_page("frontend/html/bond-analysis.html")

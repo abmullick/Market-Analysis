@@ -149,6 +149,11 @@ const NAV_ITEMS = [
         icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14v13H5z"/><path d="M9 7V5a3 3 0 0 1 6 0v2M8 12h8M12 9v6"/></svg>'
     },
     {
+        href: "/about.html",
+        label: "About ABMAssets",
+        icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7h.01"/></svg>'
+    },
+{
         href: "/help.html",
         label: "Help & Methodology",
         icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.5 2.5 0 1 1 4.7 1.2c-.7 1.2-2.5 1.4-2.5 3"/><path d="M12 17h.01"/></svg>'
