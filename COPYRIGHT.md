@@ -16,19 +16,17 @@ This notice does not claim ownership of third-party software, libraries, APIs, m
 
 The Python dependency set is maintained separately in `requirements.txt`. The application also integrates external market-data sources and services; use of those sources remains subject to their applicable terms.
 
-## Copyright registration preparation
+## Copyright registration
 
-The project is being prepared for potential registration with the **Copyright Office, Government of India**, as a computer programme/software work.
+The work titled **MARKET ANALYSIS** has been registered with the **Copyright Office, Government of India**, under the Copyright Act, 1957.
 
-Suggested work title for registration:
+- Certificate number: **SW-2026025086**
+- Application number: **SW-46793/2026-CO**
+- Date of registration: **10 December 2026**
+- Author and copyright owner: **Abhisek Basu Mullick**
+- Registered work description: Software application for analysis and comparison of stocks, mutual funds and bonds using financial and market data.
 
-> **Market Analysis — Capital Market Analysis Software**
-
-Suggested description:
-
-> A modular software application providing analytical tools for Indian capital markets, including stock analysis, fundamental and historical financial analysis, valuation and momentum analytics, stock comparison, mutual fund analysis and portfolio analysis, bond analysis and related research and reporting workflows.
-
-The copyright registration deposit should be prepared from the specific source-code version submitted for registration. The Copyright Office currently requires a PDF containing at least the first 10 and last 10 pages of the source code, or the complete source code if the work contains fewer than 20 pages, with no blocked-out or redacted portions.
+The registration certificate records the work as original computer software developed by the applicant, with source code submitted for registration.
 
 ## Ownership confirmation before filing
 
