@@ -49,6 +49,50 @@ body {
     -webkit-font-smoothing:antialiased;
 }
 
+/* Blue Horizon page-header motif: the same restrained concentric-circle detail
+   is used on each page-level title/hero banner, never on the site navigation. */
+.pb-page-header-text,
+.pfs-page-header-text,
+.mf-page-header,
+main > .hero {
+    position: relative;
+    overflow: hidden;
+}
+.pb-page-header-text::after,
+.pfs-page-header-text::after,
+.mf-page-header::after,
+main > .hero::after {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    right: -112px;
+    top: -154px;
+    border: 1px solid rgba(59, 130, 246, .13);
+    border-radius: 50%;
+    box-shadow: 0 0 0 26px rgba(59, 130, 246, .035), 0 0 0 54px rgba(59, 130, 246, .025);
+    pointer-events: none;
+    z-index: 0;
+}
+.pb-page-header-text > *,
+.pfs-page-header-text > *,
+.mf-page-header > *,
+main > .hero > * {
+    position: relative;
+    z-index: 1;
+}
+@media (max-width: 640px) {
+    .pb-page-header-text::after,
+    .pfs-page-header-text::after,
+    .mf-page-header::after,
+    main > .hero::after {
+        width: 190px;
+        height: 190px;
+        right: -100px;
+        top: -122px;
+    }
+}
+
 /* Keep the application's default desktop presentation at normal 100% scale. */
 @media (min-width: 1024px) {
     body {
