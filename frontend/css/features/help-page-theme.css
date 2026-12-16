@@ -79,3 +79,45 @@
     .help-page .help-section { padding: 20px 18px; border-radius: 18px; }
     .help-page .help-grid { grid-template-columns: 1fr; }
 }
+
+
+/* Prevent content and list margins from visually escaping their card surfaces. */
+.help-page .help-section,
+.help-page .help-card {
+    height: auto;
+    min-height: 0;
+    box-sizing: border-box;
+    overflow: visible;
+}
+.help-page .help-section {
+    display: flow-root;
+    padding-bottom: 30px;
+}
+.help-page .help-section > :last-child,
+.help-page .help-card > :last-child {
+    margin-bottom: 0;
+}
+.help-page .help-section p,
+.help-page .help-section li,
+.help-page .help-card p,
+.help-page .help-card li {
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+.help-page .help-section ul,
+.help-page .help-section ol,
+.help-page .help-card ul,
+.help-page .help-card ol {
+    padding-left: 1.35rem;
+    margin-top: .55rem;
+    margin-bottom: .8rem;
+}
+.help-page .help-grid {
+    align-items: stretch;
+    grid-auto-rows: auto;
+}
+.help-page .help-card {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+}
