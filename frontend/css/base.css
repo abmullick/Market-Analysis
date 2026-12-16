@@ -49,6 +49,27 @@ body {
     -webkit-font-smoothing:antialiased;
 }
 
+/* Blue Horizon shared page-header panel.
+   Page-specific builders may refine this, but ordinary analysis pages inherit it. */
+body[data-page] .pb-page-header-text {
+    margin: 18px 0 24px;
+    padding: 26px 30px;
+    border: 1px solid rgba(186, 204, 224, .82);
+    border-radius: 20px;
+    background:
+        radial-gradient(360px 220px at 88% 8%, rgba(219, 234, 254, .72), transparent 72%),
+        radial-gradient(300px 210px at 12% 100%, rgba(224, 242, 254, .58), transparent 70%),
+        linear-gradient(135deg, rgba(255,255,255,.97), rgba(239,248,255,.91));
+    box-shadow: 0 8px 26px rgba(30, 64, 96, .07);
+}
+@media (max-width: 760px) {
+    body[data-page] .pb-page-header-text {
+        margin: 12px 0 18px;
+        padding: 22px 20px;
+        border-radius: 18px;
+    }
+}
+
 /* Blue Horizon page-header motif: the same restrained concentric-circle detail
    is used on each page-level title/hero banner, never on the site navigation. */
 .pb-page-header-text,
