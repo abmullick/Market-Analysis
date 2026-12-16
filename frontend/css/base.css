@@ -54,14 +54,16 @@ body {
 .pb-page-header-text,
 .pfs-page-header-text,
 .mf-page-header,
-main > .hero {
+main > .hero,
+.about .hero {
     position: relative;
     overflow: hidden;
 }
 .pb-page-header-text::after,
 .pfs-page-header-text::after,
 .mf-page-header::after,
-main > .hero::after {
+main > .hero::after,
+.about .hero::after {
     content: "";
     position: absolute;
     width: 250px;
@@ -77,7 +79,8 @@ main > .hero::after {
 .pb-page-header-text > *,
 .pfs-page-header-text > *,
 .mf-page-header > *,
-main > .hero > * {
+main > .hero > *,
+.about .hero > * {
     position: relative;
     z-index: 1;
 }
@@ -85,7 +88,8 @@ main > .hero > * {
     .pb-page-header-text::after,
     .pfs-page-header-text::after,
     .mf-page-header::after,
-    main > .hero::after {
+    main > .hero::after,
+    .about .hero::after {
         width: 190px;
         height: 190px;
         right: -100px;
