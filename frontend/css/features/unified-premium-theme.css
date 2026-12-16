@@ -423,3 +423,134 @@ main :where(.filter-chip.active, .filter-chip[aria-pressed="true"],
   border-color: #a9c8ec;
   color: #2459a6;
 }
+
+
+/* Change 6 — consistent financial data tables and grids.
+   Styling is deliberately limited to known data-table patterns. It preserves
+   each page's existing wrappers, column sizing, sorting, sticky behaviour,
+   semantic gain/loss classes and responsive horizontal scrolling. */
+:where(
+  main .data-table,
+  main .stock-table,
+  main .portfolio-analysis-table,
+  main .category-analysis-table,
+  main .ba-table-wrap table,
+  main .comparison-table,
+  main .stock-comparison-table
+) {
+  color: #263b52;
+  font-size: .84rem;
+  font-variant-numeric: tabular-nums;
+  border-color: #d9e5f0;
+  background: rgba(255,255,255,.98);
+}
+:where(
+  main .data-table,
+  main .stock-table,
+  main .portfolio-analysis-table,
+  main .category-analysis-table,
+  main .ba-table-wrap table,
+  main .comparison-table,
+  main .stock-comparison-table
+) :where(th, td) {
+  border-color: #e4edf5;
+  padding: 11px 14px;
+  vertical-align: middle;
+}
+:where(
+  main .data-table,
+  main .stock-table,
+  main .portfolio-analysis-table,
+  main .category-analysis-table,
+  main .ba-table-wrap table,
+  main .comparison-table,
+  main .stock-comparison-table
+) thead th {
+  color: #425b76;
+  background: linear-gradient(180deg, #f1f7fd 0%, #eaf2fb 100%);
+  font-size: .7rem;
+  font-size: .7rem;
+  font-weight: 750;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+  border-bottom: 1px solid #d5e2ef;
+  white-space: nowrap;
+}
+:where(
+  main .data-table,
+  main .stock-table,
+  main .portfolio-analysis-table,
+  main .category-analysis-table,
+  main .ba-table-wrap table,
+  main .comparison-table,
+  main .stock-comparison-table
+) tbody tr {
+  transition: background-color .15s ease;
+}
+:where(
+  main .data-table,
+  main .stock-table,
+  main .portfolio-analysis-table,
+  main .category-analysis-table,
+  main .ba-table-wrap table,
+  main .comparison-table,
+  main .stock-comparison-table
+) tbody tr:nth-child(even) {
+  background: #f9fbfe;
+}
+:where(
+  main .data-table,
+  main .stock-table,
+  main .portfolio-analysis-table,
+  main .category-analysis-table,
+  main .ba-table-wrap table,
+  main .comparison-table,
+  main .stock-comparison-table
+) tbody tr:hover {
+  background: #eef6ff;
+}
+:where(
+  main .data-table,
+  main .stock-table,
+  main .portfolio-analysis-table,
+  main .category-analysis-table,
+  main .ba-table-wrap table,
+  main .comparison-table,
+  main .stock-comparison-table
+) tbody tr:last-child :where(th, td) {
+  border-bottom: 0;
+}
+/* Keep the table itself square-edged inside its rounded, scrollable frame. */
+:where(
+  main #ranking-table-container,
+  main .table-horizontal-scroll,
+  main .portfolio-analysis-table-wrap,
+  main .portfolio-benchmark-table-scroll,
+  main .comparison-table-wrapper,
+  main .stock-table-wrap,
+  main .stock-comparison-table-wrap,
+  main .ba-table-wrap
+) {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border: 1px solid #dce7f1;
+  border-radius: 13px;
+  background: rgba(255,255,255,.98);
+  scrollbar-color: #b7cce0 #eef4fa;
+  scrollbar-width: thin;
+}
+@media (max-width: 700px) {
+  :where(
+    main .data-table,
+    main .stock-table,
+    main .portfolio-analysis-table,
+    main .category-analysis-table,
+    main .ba-table-wrap table,
+    main .comparison-table,
+    main .stock-comparison-table
+  ) :where(th, td) {
+    padding: 9px 11px;
+    font-size: .8rem;
+  }
+}
