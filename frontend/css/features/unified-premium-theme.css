@@ -1,0 +1,137 @@
+/* ABMAssets unified premium theme
+   Visual language: Mutual Fund Analysis surfaces + Stock Portfolio Builder
+   decorative treatment. Shared visual rules only; page layouts and behaviour stay intact. */
+:root {
+  --abm-ink: #10263d;
+  --abm-blue: #2563eb;
+  --abm-sky: #0ea5e9;
+  --abm-lilac: #8b5cf6;
+  --abm-border: rgba(178,201,222,.72);
+  --abm-card: rgba(255,255,255,.97);
+  --abm-shadow: 0 10px 28px rgba(15,23,42,.065);
+  --abm-shadow-hover: 0 16px 38px rgba(15,23,42,.105);
+  --abm-radius: 20px;
+}
+/* Atmospheric decoration behind the page content. */
+main.container, main.about {
+  position: relative;
+  isolation: isolate;
+}
+main.container::before, main.about::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  left: -12vw;
+  right: -12vw;
+  top: -12px;
+  height: 470px;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(14,165,233,.105), transparent 30%),
+    radial-gradient(circle at 84% 12%, rgba(99,102,241,.085), transparent 29%),
+    linear-gradient(180deg, rgba(239,248,255,.62), rgba(255,255,255,0));
+}
+/* Shared page title / hero panel — same geometry and layered finish. */
+.pb-page-header-text,
+.mf-analysis-hero,
+.ba-page-head,
+main.about > .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 18px 0 24px;
+  padding: 30px 32px 26px;
+  border: 1px solid var(--abm-border);
+  border-radius: 22px;
+  background:
+    radial-gradient(420px 190px at 100% 0, rgba(14,165,233,.17), transparent 70%),
+    radial-gradient(300px 180px at 8% 100%, rgba(139,92,246,.075), transparent 72%),
+    linear-gradient(135deg, #fff 0%, #f6fbff 55%, #edf7ff 100%);
+  box-shadow: 0 14px 34px rgba(15,23,42,.075);
+}
+.pb-page-header-text::before,
+.mf-analysis-hero::before,
+.ba-page-head::before,
+main.about > .hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: linear-gradient(180deg, var(--abm-sky), var(--abm-blue), var(--abm-lilac));
+}
+.pb-page-header-text::after,
+.mf-analysis-hero::after,
+.ba-page-head::after,
+main.about > .hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -82px;
+  top: -112px;
+  width: 270px;
+  height: 270px;
+  border: 34px solid rgba(14,165,233,.055);
+  border-radius: 50%;
+  box-shadow: 0 0 0 22px rgba(37,99,235,.035), 0 0 0 56px rgba(139,92,246,.025);
+  pointer-events: none;
+}
+.pb-page-header-text > *,
+.mf-analysis-hero > *,
+.ba-page-head > *,
+main.about > .hero > * { position: relative; z-index: 1; }
+.pb-page-header-text .mf-page-title,
+.mf-analysis-hero h1,
+.ba-page-head .mf-page-title {
+  color: var(--abm-ink);
+  font-weight: 800;
+  letter-spacing: -.035em;
+}
+/* Unified raised surfaces, preserving existing content dimensions. */
+.pb-panel, .ranking-controls, .ranking-results,
+.ba-selector-column, .ba-analysis-column,
+.stock-selected-panel, .stock-picker-panel,
+.stock-portfolio-panel, .portfolio-analysis-topbar,
+.card, .tile, .help-section {
+  border-color: var(--abm-border);
+  border-radius: var(--abm-radius);
+  box-shadow: var(--abm-shadow);
+}
+.pb-panel, .ranking-controls, .ranking-results,
+.ba-selector-column, .ba-analysis-column,
+.stock-selected-panel, .stock-picker-panel,
+.card, .tile, .help-section {
+  background-color: var(--abm-card);
+}
+/* Fine blue-to-lilac edge treatment used sparingly on major working surfaces. */
+.ranking-controls, .stock-selected-panel, .ba-selector-column {
+  position: relative;
+  overflow: hidden;
+}
+.ranking-controls::before, .stock-selected-panel::before, .ba-selector-column::before {
+  content: "";
+  display: block;
+  height: 3px;
+  background: linear-gradient(90deg, var(--abm-sky), var(--abm-blue), var(--abm-lilac));
+}
+/* Shared focus treatment; existing button colours and states remain page-owned. */
+:where(button, a, input, select, textarea):focus-visible {
+  outline: 3px solid rgba(14,165,233,.22);
+  outline-offset: 2px;
+}
+@media (max-width: 700px) {
+  .pb-page-header-text, .mf-analysis-hero, .ba-page-head,
+  main.about > .hero {
+    padding: 24px 20px 22px;
+    border-radius: 18px;
+  }
+  .pb-page-header-text::after, .mf-analysis-hero::after,
+  .ba-page-head::after, main.about > .hero::after {
+    right: -112px;
+    top: -126px;
+    width: 220px;
+    height: 220px;
+  }
+}
