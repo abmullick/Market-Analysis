@@ -305,3 +305,121 @@ main :where(
   main :where(h1) { font-size: clamp(1.55rem, 6vw, 1.9rem); }
   main :where(h2) { font-size: 1.12rem; }
 }
+
+
+/* Change 5 — unified controls: navy primary, quiet secondary, clear selected states. */
+:root {
+  --abm-control-height: 40px;
+  --abm-control-radius: 9px;
+  --abm-control-border: #cbd9e7;
+  --abm-control-focus: rgba(37, 99, 235, .22);
+  --abm-primary-bg: #172b45;
+  --abm-primary-hover: #10223a;
+}
+:where(
+  .btn, .btn-primary, .btn-secondary,
+  .stock-analyze-btn, .stock-page-btn, .stock-select-btn,
+  .stock-back-btn, .stock-compare-action,
+  .portfolio-page-btn, .pb-btn, .ba-btn,
+  button.action-button, button.primary-button
+) {
+  min-height: var(--abm-control-height);
+  border-radius: var(--abm-control-radius);
+  font-family: inherit;
+  font-size: .875rem;
+  font-weight: 650;
+  letter-spacing: .005em;
+  transition: background-color .18s ease, border-color .18s ease,
+              box-shadow .18s ease, transform .18s ease, color .18s ease;
+  animation: none;
+}
+:where(.btn-primary, .stock-analyze-btn, .stock-page-btn:not(.stock-secondary-btn),
+  .stock-select-btn, .stock-compare-action, .portfolio-page-btn,
+  .pb-btn-primary, .ba-btn-primary, button.primary-button) {
+  color: #fff;
+  background: linear-gradient(135deg, #172b45 0%, #2457a6 100%);
+  border: 1px solid #1c477e;
+  box-shadow: 0 4px 11px rgba(28, 71, 126, .16);
+  background-size: auto;
+}
+:where(.btn-primary, .stock-analyze-btn, .stock-page-btn:not(.stock-secondary-btn),
+  .stock-select-btn, .stock-compare-action, .portfolio-page-btn,
+  .pb-btn-primary, .ba-btn-primary, button.primary-button):hover:not(:disabled) {
+  color: #fff;
+  background: linear-gradient(135deg, #10223a 0%, #1d4ed8 100%);
+  border-color: #1d4ed8;
+  box-shadow: 0 7px 16px rgba(37, 99, 235, .20);
+  transform: translateY(-1px);
+}
+:where(.btn-secondary, .stock-secondary-btn, .stock-back-btn,
+  .pb-btn-secondary, .ba-btn-secondary, button.secondary-button) {
+  color: #29415d;
+  background: linear-gradient(180deg, #fff, #f3f7fb);
+  border: 1px solid var(--abm-control-border);
+  box-shadow: 0 2px 6px rgba(15, 35, 58, .035);
+}
+:where(.btn-secondary, .stock-secondary-btn, .stock-back-btn,
+  .pb-btn-secondary, .ba-btn-secondary, button.secondary-button):hover:not(:disabled) {
+  color: #173b68;
+  background: #fff;
+  border-color: #91b6dc;
+  box-shadow: 0 5px 12px rgba(37, 99, 160, .09);
+}
+:where(button, .btn, input, select, textarea, [role="tab"], [role="button"]):focus-visible {
+  outline: 3px solid var(--abm-control-focus);
+  outline-offset: 2px;
+}
+:where(button, .btn):disabled,
+:where(button, .btn).disabled {
+  opacity: .48;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  animation: none;
+}
+/* Inputs and dropdowns share the same border, radius, and focus language. */
+main :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select, textarea, .form-control, .search-input) {
+  border: 1px solid var(--abm-control-border);
+  border-radius: var(--abm-control-radius);
+  background-color: rgba(255,255,255,.97);
+  color: #243b53;
+  font-family: inherit;
+  font-size: .875rem;
+  box-shadow: inset 0 1px 2px rgba(15,35,58,.025);
+}
+main :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select, textarea, .form-control, .search-input):focus {
+  border-color: #6da5dc;
+  outline: none;
+  box-shadow: 0 0 0 3px var(--abm-control-focus);
+}
+/* Tabs: neutral track, white inactive surfaces, navy-blue selected state. */
+main :where(.stock-tab, [role="tab"], .tab-button, .segmented-control button) {
+  border-radius: 8px;
+  font-weight: 650;
+  transition: background-color .18s ease, color .18s ease, box-shadow .18s ease;
+}
+main :where(.stock-tab.active, [role="tab"][aria-selected="true"],
+  .tab-button.active, .segmented-control button.active) {
+  color: #fff;
+  background: linear-gradient(135deg, #172b45, #2457a6);
+  border-color: transparent;
+  box-shadow: 0 3px 9px rgba(37, 99, 235, .16);
+}
+/* Filter chips: selected state is blue-tinted; inactive state stays quiet. */
+main :where(.filter-chip, .chip, .tag-button, .stock-filter-chip) {
+  border: 1px solid #d4e0eb;
+  border-radius: 999px;
+  background: #fff;
+  color: #52677e;
+  font-size: .8125rem;
+  font-weight: 600;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+main :where(.filter-chip.active, .filter-chip[aria-pressed="true"],
+  .chip.active, .tag-button.active, .stock-filter-chip.active) {
+  background: #e8f2ff;
+  border-color: #a9c8ec;
+  color: #2459a6;
+}
