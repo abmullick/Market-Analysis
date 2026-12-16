@@ -139,3 +139,78 @@ main.about > .hero > * { position: relative; z-index: 1; }
     height: 220px;
   }
 }
+
+
+/* Change 3 — consistent premium working surfaces across asset modules.
+   Only visual properties are overridden; sizing, layout and interactions remain page-owned. */
+:where(
+  .ranking-controls, .ranking-results, .filter-panel,
+  .fund-identity-card, .fund-detail-section, .fund-chart-section,
+  .fund-risk-section, .fund-rolling-section, .fund-portfolio-card,
+  .category-summary-card, .kpi-card, .fund-kpi-card,
+  .ba-selector-column, .ba-analysis-column, .ba-range-panel,
+  .ba-source-panel, .ba-after-panel, .ba-section,
+  .pb-panel, .pb-preview-card, .pb-health-card, .pb-section-card,
+  .pb-why-panel, .pb-wf-card,
+  .stock-selected-panel, .stock-picker-panel, .stock-section,
+  .stock-metric-card, .stock-ai-insights-section,
+  .stock-pedigree-trends-card,
+  .portfolio-analysis-topbar, .portfolio-page-accent,
+  .help-page .help-section, .help-page .help-card
+) {
+  border-color: rgba(178, 201, 222, .76);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(15, 35, 58, .055);
+}
+:where(
+  .ranking-controls, .ranking-results, .filter-panel,
+  .fund-identity-card, .fund-detail-section, .fund-chart-section,
+  .fund-risk-section, .fund-rolling-section, .fund-portfolio-card,
+  .category-summary-card, .kpi-card, .fund-kpi-card,
+  .ba-selector-column, .ba-analysis-column, .ba-range-panel,
+  .ba-source-panel, .ba-after-panel, .ba-section,
+  .pb-panel, .pb-preview-card, .pb-health-card, .pb-section-card,
+  .pb-why-panel, .pb-wf-card,
+  .stock-selected-panel, .stock-picker-panel, .stock-section,
+  .stock-metric-card, .stock-ai-insights-section,
+  .stock-pedigree-trends-card,
+  .portfolio-analysis-topbar
+) {
+  background-color: rgba(255, 255, 255, .96);
+}
+/* Main work areas receive a quiet blue atmosphere, not heavy tinted fills. */
+:where(
+  .ranking-controls, .ba-selector-column, .stock-selected-panel,
+  .stock-picker-panel, .pb-panel, .portfolio-analysis-topbar
+) {
+  background-image:
+    radial-gradient(360px 170px at 100% 0, rgba(14, 165, 233, .075), transparent 72%),
+    linear-gradient(145deg, rgba(255,255,255,.98), rgba(245,250,255,.94));
+}
+/* Reusable cards lift gently on hover without changing their geometry. */
+:where(
+  .fund-portfolio-card, .category-summary-card, .kpi-card,
+  .fund-kpi-card, .pb-preview-card, .pb-wf-card,
+  .stock-metric-card
+) {
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+:where(
+  .fund-portfolio-card, .category-summary-card, .kpi-card,
+  .fund-kpi-card, .pb-preview-card, .pb-wf-card,
+  .stock-metric-card
+):hover {
+  border-color: rgba(91, 155, 213, .68);
+  box-shadow: 0 12px 28px rgba(37, 99, 160, .09);
+}
+:where(
+  .ranking-empty-state, .empty-state, .screener-empty-state,
+  .ba-empty-state, .ba-detail-empty, .pb-empty-card
+) {
+  border: 1px solid rgba(178, 201, 222, .72);
+  border-radius: 20px;
+  background:
+    radial-gradient(380px 190px at 100% 0, rgba(14,165,233,.10), transparent 72%),
+    linear-gradient(145deg, #fff, #f3f9ff);
+  box-shadow: 0 10px 28px rgba(15, 35, 58, .06);
+}
