@@ -3081,6 +3081,11 @@ function buildResultFilters(rankings) {
 
     container.innerHTML = `
         <div class="filter-panel">
+            <div class="ranking-local-search" style="padding: 12px 16px; border-bottom: 1px solid var(--color-border, #e5e7eb);">
+                <label for="ranking-name-search" style="display:block; margin-bottom:6px; font-size:0.8125rem; font-weight:600;">Search ranked funds</label>
+                <input type="search" id="ranking-name-search" class="filter-input" placeholder="Type a fund or ETF name..." autocomplete="off" style="width:100%; max-width:480px; box-sizing:border-box;">
+                <span id="ranking-name-search-count" class="filter-result-count" style="margin-left:10px;">Showing all ${rankings.length} funds</span>
+            </div>
             <button type="button" class="filter-toggle" id="filter-toggle">
                 <span class="filter-toggle-icon">&#9662;</span>
                 <span class="filter-toggle-label">Filter Results</span>
@@ -3111,7 +3116,11 @@ function buildResultFilters(rankings) {
     });
 
     function applyFilters() {
+        const nameQuery = (document.getElementById("ranking-name-search")?.value || "").trim().toLocaleLowerCase();
         filteredRankings = currentRankings.filter(r => {
+            if (nameQuery && !String(r.scheme_name || "").toLocaleLowerCase().includes(nameQuery)) {
+                return false;
+            }
             for (const filterKey of availableFilters) {
                 const meta = FILTER_META[filterKey];
                 const geInput = document.getElementById(`filter-${filterKey}-ge`);
@@ -3148,8 +3157,15 @@ function buildResultFilters(rankings) {
         const totalCount = currentRankings.length;
         countSpan.textContent = `Showing ${showCount} of ${totalCount}`;
         toggleCount.textContent = `${showCount} of ${totalCount} funds`;
+        const searchCount = document.getElementById("ranking-name-search-count");
+        if (searchCount) searchCount.textContent = nameQuery
+            ? `Showing ${showCount} matching funds`
+            : `Showing all ${showCount} funds`;
         renderFilteredTable(filteredRankings);
     }
+
+    const nameSearchInput = document.getElementById("ranking-name-search");
+    if (nameSearchInput) nameSearchInput.addEventListener("input", applyFilters);
 
     for (const filterKey of availableFilters) {
         const geInput = document.getElementById(`filter-${filterKey}-ge`);
@@ -3159,6 +3175,7 @@ function buildResultFilters(rankings) {
     }
 
     document.getElementById("clear-filters").addEventListener("click", () => {
+        if (nameSearchInput) nameSearchInput.value = "";
         for (const filterKey of availableFilters) {
             const geInput = document.getElementById(`filter-${filterKey}-ge`);
             const leInput = document.getElementById(`filter-${filterKey}-le`);
@@ -3168,6 +3185,8 @@ function buildResultFilters(rankings) {
         filteredRankings = currentRankings;
         countSpan.textContent = `Showing ${filteredRankings.length} of ${currentRankings.length}`;
         toggleCount.textContent = `${filteredRankings.length} of ${currentRankings.length} funds`;
+        const searchCount = document.getElementById("ranking-name-search-count");
+        if (searchCount) searchCount.textContent = `Showing all ${filteredRankings.length} funds`;
         renderFilteredTable(filteredRankings);
     });
 }
