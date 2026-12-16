@@ -34,6 +34,7 @@ main.container::before, main.about::before {
 /* Shared page title / hero panel — same geometry and layered finish. */
 .pb-page-header-text,
 .mf-analysis-hero,
+main > .hero,
 .ba-page-head,
 main.about > .hero {
   position: relative;
@@ -51,6 +52,7 @@ main.about > .hero {
 }
 .pb-page-header-text::before,
 .mf-analysis-hero::before,
+main > .hero::before,
 .ba-page-head::before,
 main.about > .hero::before {
   content: "";
@@ -64,6 +66,7 @@ main.about > .hero::before {
 }
 .pb-page-header-text::after,
 .mf-analysis-hero::after,
+main > .hero::after,
 .ba-page-head::after,
 main.about > .hero::after {
   content: "";
@@ -80,6 +83,7 @@ main.about > .hero::after {
 }
 .pb-page-header-text > *,
 .mf-analysis-hero > *,
+main > .hero > *,
 .ba-page-head > *,
 main.about > .hero > * { position: relative; z-index: 1; }
 .pb-page-header-text .mf-page-title,
@@ -122,12 +126,12 @@ main.about > .hero > * { position: relative; z-index: 1; }
   outline-offset: 2px;
 }
 @media (max-width: 700px) {
-  .pb-page-header-text, .mf-analysis-hero, .ba-page-head,
+  .pb-page-header-text, .mf-analysis-hero, main > .hero, .ba-page-head,
   main.about > .hero {
     padding: 24px 20px 22px;
     border-radius: 18px;
   }
-  .pb-page-header-text::after, .mf-analysis-hero::after,
+  .pb-page-header-text::after, .mf-analysis-hero::after, main > .hero::after,
   .ba-page-head::after, main.about > .hero::after {
     right: -112px;
     top: -126px;
