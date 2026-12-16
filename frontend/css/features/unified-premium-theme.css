@@ -214,3 +214,94 @@ main.about > .hero > * { position: relative; z-index: 1; }
     linear-gradient(145deg, #fff, #f3f9ff);
   box-shadow: 0 10px 28px rgba(15, 35, 58, .06);
 }
+
+
+/* Change 4 — unified typography scale and hierarchy. */
+:root {
+  --abm-font-page-title: clamp(1.8rem, 2.5vw, 2.35rem);
+  --abm-font-section-title: clamp(1.12rem, 1.45vw, 1.35rem);
+  --abm-font-card-title: 1rem;
+  --abm-font-body: .9375rem;
+  --abm-font-small: .8125rem;
+  --abm-text-strong: #14263d;
+  --abm-text-body: #42566d;
+  --abm-text-muted: #718197;
+}
+body {
+  font-family: var(--font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+main :where(h1) {
+  color: var(--abm-text-strong);
+  font-size: var(--abm-font-page-title);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -.038em;
+}
+main :where(h2) {
+  color: var(--abm-text-strong);
+  font-size: var(--abm-font-section-title);
+  font-weight: 750;
+  line-height: 1.28;
+  letter-spacing: -.022em;
+}
+main :where(h3) {
+  color: var(--abm-text-strong);
+  font-size: var(--abm-font-card-title);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -.012em;
+}
+main :where(h4, h5, h6) {
+  color: var(--abm-text-strong);
+  font-weight: 700;
+  line-height: 1.4;
+}
+main :where(p, li, .help-card p, .help-section p) {
+  color: var(--abm-text-body);
+  line-height: 1.62;
+}
+main :where(small, .muted, .subtitle, .description, .helper-text, .meta, .metadata) {
+  color: var(--abm-text-muted);
+  line-height: 1.5;
+}
+main :where(label, .form-label, .field-label, .control-label) {
+  color: #40536a;
+  font-weight: 600;
+  letter-spacing: .005em;
+}
+main :where(
+  .stock-eyebrow, .mf-page-kicker, .section-kicker,
+  .ba-section-kicker, .pb-section-kicker
+) {
+  color: #356fc4;
+  font-size: .7rem;
+  font-weight: 750;
+  letter-spacing: .075em;
+  text-transform: uppercase;
+}
+main :where(
+  .stock-metric-value, .kpi-value, .kpi-card-value,
+  .fund-kpi-value, .ba-metric-value, .pb-kpi-value,
+  .metric-value, .portfolio-metric-value
+) {
+  color: var(--abm-text-strong);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.025em;
+}
+main :where(
+  .stock-metric-label, .kpi-label, .kpi-card-label,
+  .fund-kpi-label, .ba-metric-label, .pb-kpi-label,
+  .metric-label, .portfolio-metric-label
+) {
+  color: var(--abm-text-muted);
+  font-size: .75rem;
+  font-weight: 650;
+  letter-spacing: .045em;
+}
+@media (max-width: 700px) {
+  main :where(h1) { font-size: clamp(1.55rem, 6vw, 1.9rem); }
+  main :where(h2) { font-size: 1.12rem; }
+}
